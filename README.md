@@ -2,6 +2,8 @@
 
 Team Wolves compares direct translation with translation through English. Both routes use the same NLLB checkpoint, four beams, and identical Uzbek inputs.
 
+This repository contains the team task cards, experiment design, and a runnable development example. Start with the [task index](AGENTS.md) or read the [experiment plan](docs/expanded-experiments.md). Team members with access can follow the [submission workflow](docs/submission-workflow.md) to work in the separate private submission repository.
+
 | Setting | Value |
 | --- | --- |
 | Source | Northern Uzbek (`uzn_Latn`) |
@@ -24,7 +26,7 @@ python src/translate.py
 
 The script writes `runs/dev-10.jsonl`. Each record includes the source sentence, the Kazakh reference, both Kazakh translations, and the saved English intermediate. Run settings and dataset fingerprints are kept in `runs/dev-10.settings.json`.
 
-The first run downloads the model and datasets. CPU is the default. Use `--device mps` or `--device cuda` if supported. Run the full evaluation split with `python src/translate.py --split devtest --limit 0` after the experimental settings are fixed. `--model-revision` and `--dataset-revision` accept a commit or tag for repeat runs.
+The first run downloads the model and datasets. CPU is the default. Use `--device mps` or `--device cuda` if supported. The held-out evaluation follows the frozen-manifest workflow in the submission repository. `--model-revision` and `--dataset-revision` accept a commit or tag for repeat runs.
 
 This starter records translation outputs. Corpus BLEU, chrF, judge decisions, and bilingual calibration are subsequent evaluation steps.
 
