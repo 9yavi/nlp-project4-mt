@@ -2,7 +2,7 @@
 
 **Branch** `task/05-presentation`
 
-**Goal** Build the submission narrative and connect each claim to actual project evidence. Subtitle translation is optional.
+**Role M5.** Prepare the final report, tables, and slides, and run the subtitle experiment. The team lead presents.
 
 **Edit scope** `presentation/`, `results/final/`, `results/05-subtitles/`, `src/subtitles/`, `tests/subtitles/`. The maintainer owns `SUBMISSION.md` and `CONTRIBUTIONS.md`; send evidence links for those files.
 
@@ -10,7 +10,7 @@
 
 1. Outline the use case, the two routes, the held-out test and why the English intermediate matters. Link each planned claim to a deliverable from Tasks 01–04. Label pending evidence and start with the verified development run.
 2. Assemble the final report at `results/final/report.md`. Include the split and item count, actual BLEU and chrF, judging method, bilingual calibration and example errors. Explain obstacles, limitations and outcomes in the slides. Record shareable inputs, paths, and exact commands in the report.
-3. Optional subtitle trial compares lines translated alone with aligned outputs translated with scene context. Mark the source reveal line in advance and document whether the contextual approach uses future lines. Compare reveal timing and meaning on up to three shareable scenes; document the model and reviewer limits.
+3. The subtitle trial compares lines translated alone with aligned outputs translated with scene context. Mark the source reveal line in advance and document whether the contextual approach uses future lines. Compare reveal timing and meaning on up to three shareable scenes; document the model and reviewer limits.
 
 ## Acceptance
 
