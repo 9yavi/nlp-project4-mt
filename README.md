@@ -27,3 +27,7 @@ The script writes `runs/dev-10.jsonl`. Each record includes the source sentence,
 The first run downloads the model and datasets. CPU is the default. Use `--device mps` or `--device cuda` if supported. Run the full evaluation split with `python src/translate.py --split devtest --limit 0` after the experimental settings are fixed. `--model-revision` and `--dataset-revision` accept a commit or tag for repeat runs.
 
 This starter records translation outputs. Corpus BLEU, chrF, judge decisions, and bilingual calibration are subsequent evaluation steps.
+
+## Verified development run
+
+The ten-sentence `dev` run completed with four beams and seed 42. All ten records contain a source, reference, direct output, English intermediate, and pivot output. This run checks the pipeline before final evaluation on `devtest`.
