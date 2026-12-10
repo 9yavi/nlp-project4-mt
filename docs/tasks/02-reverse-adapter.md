@@ -17,4 +17,4 @@
 
 - First evidence proves the direct and pivot calls use the intended language tags, with an offline test and a real example when access is available.
 - The final comparison names direction, split, item count and run settings. Any adapter claim has a matching baseline, provenance and reproducible run configuration.
-- Record commands and pending dependencies in `results/02-reverse/README.md`. Run offline tests and validate the reverse JSONL with `python3 scripts/check_repo.py --translations PATH`.
+- Record commands and pending dependencies in `results/02-reverse/README.md`. Run offline tests and validate the reverse JSONL using the translation validator in the submission workflow.

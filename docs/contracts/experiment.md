@@ -15,7 +15,7 @@ Translation output is UTF-8 JSON Lines, one record per unique ID in one directio
 
 Text fields are strings. An empty candidate is a failed or empty generation to retain in the record and explain in evaluation. Source and reference must be nonempty. Additional metadata is allowed. The existing forward runner names files `runs/<split>-<count>.jsonl`; reverse runs must use a separate directory or filename. Use a settings sidecar per real run and record source, target and pivot tags, split, ordered ID manifest, dataset and model revisions, count, date, seed, beam count, max tokens and device. The current forward sidecar omits explicit tags (they are fixed in its code) and a separate manifest. Task 01 supplies the manifest before the full run.
 
-`tests/fixtures/translations.jsonl` is a hand-written integration fixture. It tests file handling in a clean clone and must never count as model evidence. Local `runs/`, data and checkpoints are ignored; place shareable summaries with provenance under each task's results directory. Check dataset terms before sharing benchmark text or full records.
+`tests/fixtures/translations.jsonl` is a hand-written integration fixture. It tests file handling in a clean clone and must never count as model evidence. Both repositories carry the same fixture. Local `runs/`, data and checkpoints are ignored; place shareable summaries with provenance under each task's results directory. Check dataset terms before sharing benchmark text or full records.
 
 ## Judges and human review
 
@@ -27,4 +27,4 @@ For kappa, align paired annotations by ID and direction, document label and abst
 
 ## Evidence and PRs
 
-Each task writes a results README containing input provenance, exact commands, settings, counts, conclusions, examples and pending dependencies. Keep production runs distinct from development and synthetic smoke checks. The smoke checks run with Python's standard library and do not require dataset/model downloads. Actual experiments have the dependencies in the task briefs.
+Each task writes a results README in the submission clone containing input provenance, exact commands, settings, counts, conclusions, examples and pending dependencies. Keep production runs distinct from development and synthetic smoke checks. The smoke checks run with Python's standard library and do not require dataset/model downloads. Actual experiments have the dependencies in the task briefs.

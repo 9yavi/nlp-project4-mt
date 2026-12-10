@@ -12,10 +12,8 @@ Read the current repository state and preserve unrelated edits.
 | 04 (D) | [Facts and exchange](docs/tasks/04-facts-exchange.md) | task/04-facts-exchange | Bonus |
 | 05 (E) | [Subtitles and reveal](docs/tasks/05-subtitles.md) | task/05-subtitles | Bonus |
 
-1. Run `git status -sb`. Create the listed branch from up-to-date `main` if it does not exist. If the branch exists, reuse it. Preserve work already in progress.
-2. Read the [requirements](docs/requirements/course-brief.md) and [shared contracts](docs/contracts/experiment.md). Run `python3 scripts/check_repo.py --task NN` with your task's two-digit number.
-3. Work within the paths listed in the task. Raise shared contract changes with the maintainer before editing shared files. Use the offline fixture to get to your first check while external inputs are pending.
-4. Record run commands, reproducibility settings, evidence and blockers in your task's results README. Label synthetic and preliminary evidence explicitly. Keep credentials and evaluations with restricted redistribution out of Git.
-5. Run `python3 -m unittest discover -s tests -p 'test_*.py'` and the checks added for your task. Review the diff, group coherent work into as few commits as practical, and open one PR targeting `main`. Include acceptance evidence and unresolved items. Leave merge to the maintainer after review.
-
-A missing model, provider account, reviewer, or exchange partner blocks the corresponding real experiment. Document the missing dependency and complete the runnable parts. Every reported empirical result requires actual evidence.
+1. Stay in this clone for planning and task lookup. Read the task brief, the [requirements](docs/requirements/course-brief.md), and the [experiment contract](docs/contracts/experiment.md). Run `python3 scripts/check_repo.py --task NN` here with the assigned two-digit number.
+2. Follow the [submission workflow](docs/submission-workflow.md) to open a separate clone of the submission repository. All task code, evidence, commits, pushes and PRs go in that clone. Verify the contributor's GitHub commit identity and check the remotes before writing.
+3. In the submission clone, use the branch listed for your task. Work within the task's paths. Ask the maintainer before editing shared files. Use the checked-in fixture while waiting for external inputs. Report which genuine experiments are blocked.
+4. Record commands, settings, evidence and blockers in the task's results README. Label synthetic and preliminary evidence. Keep credentials and restricted evaluation data out of Git.
+5. Run the offline checks in the submission clone and any task-specific tests. Review the diff, group coherent work into as few commits as practical, and have the member push and open one PR from their own account. Leave merge to the maintainer after review.
