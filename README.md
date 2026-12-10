@@ -31,3 +31,18 @@ This starter records translation outputs. Corpus BLEU, chrF, judge decisions, an
 ## Verified development run
 
 The ten-sentence `dev` run completed with four beams and seed 42. All ten records contain a source, reference, direct output, English intermediate, and pivot output. This run checks the pipeline before final evaluation on `devtest`.
+
+## Join the team
+
+Clone the repository, open it in your coding agent, and say:
+
+> I am Task 03. Read AGENTS.md and start.
+
+Replace `03` with your assigned task number. [AGENTS.md](AGENTS.md) maps task numbers to branches, briefs and verification commands. To check a clean clone without a model download:
+
+```sh
+python3 scripts/check_repo.py --task 03
+python3 -m unittest discover -s tests -p 'test_*.py'
+```
+
+The checked-in fixture is synthetic. The verified NLLB development outputs were generated locally under `runs/`. Follow the [experiment contract](docs/contracts/experiment.md) when producing results for evaluation.
