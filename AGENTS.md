@@ -6,11 +6,11 @@ Read the current repository state and preserve unrelated edits.
 
 | Task | Brief | Branch | Ownership |
 | --- | --- | --- | --- |
-| 01 (A) | [Forward experiment and evaluation](docs/tasks/01-forward-evaluation.md) | task/01-forward-evaluation | Required |
-| 02 (B) | [Reverse experiment and adapter](docs/tasks/02-reverse-adapter.md) | task/02-reverse-adapter | Bonus |
-| 03 (C) | [Judge council](docs/tasks/03-judge-council.md) | task/03-judge-council | Bonus |
-| 04 (D) | [Facts and exchange](docs/tasks/04-facts-exchange.md) | task/04-facts-exchange | Bonus |
-| 05 (E) | [Subtitles and reveal](docs/tasks/05-subtitles.md) | task/05-subtitles | Bonus |
+| 01 (A) | [Forward translation and metrics](docs/tasks/01-forward-evaluation.md) | task/01-forward-evaluation | Required |
+| 02 (B) | [Data and held-out split](docs/tasks/02-data-and-reverse.md) | task/02-data-and-reverse | Required, reverse and adapter optional |
+| 03 (C) | [Judging and bilingual calibration](docs/tasks/03-judging.md) | task/03-judging | Required, council optional |
+| 04 (D) | [Error analysis and fact preservation](docs/tasks/04-error-analysis.md) | task/04-error-analysis | Required, graphs and exchange optional |
+| 05 (E) | [Final report and presentation](docs/tasks/05-presentation.md) | task/05-presentation | Required, subtitles optional |
 
 1. Stay in this clone for planning and task lookup. Read the task brief, the [requirements](docs/requirements/course-brief.md), and the [experiment contract](docs/contracts/experiment.md). Run `python3 scripts/check_repo.py --task NN` here with the assigned two-digit number.
 2. Follow the [submission workflow](docs/submission-workflow.md) to open a separate clone of the submission repository. All task code, evidence, commits, pushes and PRs go in that clone. Verify the contributor's GitHub commit identity and check the remotes before writing.

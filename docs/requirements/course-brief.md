@@ -5,11 +5,11 @@ Sources: instructor YİĞİT BEKİR KAYA's Blackboard announcement, “Project 4
 | Course requirement | Owner | Evidence |
 | --- | --- | --- |
 | Select a rare direction with two non-English endpoints and a concrete user need. Register languages and dataset in the shared Project 4 sheet. Pair exclusivity applies in both orders. | Maintainer, 01 | Registration confirmation; problem statement and evidence of data scarcity |
-| Compare direct translation and English pivot on the same frozen held-out inputs. The baseline uses NLLB-200 distilled 600M, source and target language/script tags, and four beams for all legs. Save the English intermediate, date, seed and settings. Explain any deviations. | 01 | Frozen ID manifest, settings and paired outputs |
+| Compare direct translation and English pivot on the same frozen held-out inputs. The baseline uses NLLB-200 distilled 600M, source and target language/script tags, and four beams for all legs. Save the English intermediate, date, seed and settings. Explain any deviations. | 02 freezes IDs; 01 runs translation | Frozen ID manifest, settings and paired outputs |
 | Report corpus BLEU and go beyond it. | 01 | Corpus BLEU and chrF table with metric signatures |
-| LLM judging uses blind A/B, a fresh session with positions swapped, and a reference-visible round. Allow tie and review, keep system mapping hidden during judging, and flag conflicts for bilingual review. | 01 | Prompts, logs, decoded votes and conflict list |
-| Calibrate against independent bilingual judgments on held-out items. Report Cohen's kappa separately for each evaluated direction and inspect disagreements. | 01, 02 if reverse claimed | Human and model label counts, kappa, and disagreement analysis |
-| Presentation explains the problems encountered and how the team dealt with them. | Maintainer with each owner | Reproducible results and concrete examples |
+| LLM judging uses blind A/B, a fresh session with positions swapped, and a reference-visible round. Allow tie and review, keep system mapping hidden during judging, and flag conflicts for bilingual review. | 03 | Prompts, logs, decoded votes and conflict list |
+| Calibrate against independent bilingual judgments on held-out items. Report Cohen's kappa separately for each evaluated direction and inspect disagreements. | 03; 02 provides reverse output if available | Human and model label counts, kappa, and disagreement analysis |
+| Presentation explains the problems encountered and how the team dealt with them. | 04 provides error analysis; 05 assembles presentation | Reproducible results and concrete examples |
 
 ## Optional work
 
