@@ -6,6 +6,16 @@
 
 **Edit scope** `src/dataset/`, `src/reverse/`, `tests/dataset/`, `tests/reverse/`, `results/02-data/`, `results/02-reverse/`. Keep task-specific dependencies under the relevant source directory.
 
+## Update · 11 December 2026 · Expanded adapter run
+
+Start here if you are continuing Task 02. The original reverse results and 112-pair adapter are in [submission PR #1](https://github.com/9yavi/nlp-project4-submission/pull/1). Start the expanded run on `task/02-expanded-training` in the private submission repository, using the reviewed Task 02 code and frozen manifest. Open a separate PR when the new experiment is ready. The task scope above applies.
+
+1. Obtain the pinned [Uzbek–Kazakh CSV](https://huggingface.co/datasets/Sanatbek/uzbek-kazakh-parallel-corpora/resolve/d13f750950ca7a5cf0f2931a6e315b0ea3fc30e3/parallel_data/uz_kz_full.csv). Expected SHA-256: `66c7d2ca0071392b1a18d6a4560512f39a204f33da1088dbacc8cce4bde4ccec`. The local audit found 121,138 rows, 120,489 pairs after initial filtering, and no normalized exact matches against either FLORES+ split. Verify source terms for the selected training data, run near-match screening against both FLORES+ splits, and record the final counts. The dataset card does not specify a clear corpus-wide license. Keep the CSV, sentence-level outputs, and weights in authorized storage.
+2. Build a deterministic training subset targeting 5,000 eligible pairs and a disjoint validation split. Start LoRA from the original pinned NLLB checkpoint. Log split hashes, seed, device, throughput, checkpoint selection, and training settings. Consider scaling to 20,000 only after measuring the first run.
+3. Score the adapted forward Direct model on the same frozen 1,012 FLORES+ devtest IDs as the unadapted NLLB Direct model, holding decoding settings constant. Report BLEU, chrF, and the measured deltas. Commit reproducible code and the aggregate report under the existing Task 02 paths. If data eligibility or compute blocks the run, report the exact blocker. The 5,000 and 20,000 counts are targets.
+
+M3 and M4 can continue with the original baseline outputs while this experiment runs.
+
 ## Work
 
 1. Resolve the FLORES+ dataset revision and verify the language configuration names for Northern Uzbek and Kazakh. For `devtest`, verify counts, unique IDs, matching ID sets, and deterministic alignment order. Start with a small offline check if gated dataset access is pending.
