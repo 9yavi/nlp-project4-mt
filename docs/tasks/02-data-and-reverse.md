@@ -1,35 +1,56 @@
-# Task 02 · Data and held-out split
+# Task 02 · Separate or shared LoRA for Uzbek and Kazakh
 
-**Branch** `task/02-adaptation-comparison` from submission `origin/main` including merge `70ae359`.
+**M2 · Abdulrahman · 12 December 2026**
 
-**Role M2.** Maintain the frozen baselines and compare LoRA with partial fine-tuning on the same Wikimedia pairs.
+**Branch** `task/02-bidirectional-lora` in the [submission repository](https://github.com/9yavi/nlp-project4-submission).
 
-**Edit scope** `src/dataset/`, `src/reverse/`, `tests/dataset/`, `tests/reverse/`, `results/02-data/`, `results/02-reverse/`. Keep task-specific dependencies under the relevant source directory.
+**Edit scope** `src/dataset/`, `src/reverse/`, `tests/dataset/`, `tests/reverse/`, `results/02-data/`, `results/02-reverse/`. Keep dependencies in the relevant source directory.
 
-## Update · 12 December 2026 · Compare adaptation methods
+## Bidirectional training
 
-[PR #1](https://github.com/9yavi/nlp-project4-submission/pull/1) and [PR #3](https://github.com/9yavi/nlp-project4-submission/pull/3) are merged. Keep the existing metrics and checkpoints intact. Start from the [5,000-pair run instructions](https://github.com/9yavi/nlp-project4-submission/blob/main/results/02-reverse/expanded-training.md) and change the following for the new experiment.
+Can one shared adapter translate both ways as well as two separate adapters? [PR #4](https://github.com/9yavi/nlp-project4-submission/pull/4) already covers Uzbek → Kazakh on 13,485 pairs. Reuse its forward LoRA predictions. **Train reverse LoRA first, then train one shared LoRA.** Leave the forward LoRA, partial fine-tuning, baseline outputs and blind review packets intact. M3 and M4 can continue with their original translations.
 
-1. Prepare a new split directory using `python3 -m src.dataset.expanded` with the recorded inputs, seed 42, `--train-count 13485 --validation-count 250`. Use OPUS Wikimedia v20260327. The 121,138-row candidate CSV is an audit input only. Keep both FLORES+ splits outside training. Verify both file hashes for the 250 validation pairs against `expanded-training.json`, that the original 5,000 alignment IDs are included, and that the training count is exactly 13,485 after screening. These 13,485 include the 5,000. Do not append the old sample.
-2. Start **two independent runs** from the same original NLLB checkpoint `f8d333a098d19b4fd9a8b18f94170487ad3f821d`. Train forward Uzbek to Kazakh. Use the same shuffled training pairs, one pass, validation split and checkpoint selection by lowest validation loss. Record actual examples seen, optimizer steps, seed, effective batch, learning rate, precision, GPU, peak memory, time and hashes. With effective batch 20, plan 675 updates including the last short batch and evaluate every 135 updates. Verify actual coverage, including the last five examples. Adjust the training loop if needed.
-3. **LoRA** uses the existing adapter settings (rank 8, alpha 16, dropout 0.05, q_proj/v_proj, learning rate 0.0002). Pass the new count to both preparation and training. Reusing the old 250-step cap would cover only part of the split.
-4. **Partial fine-tuning** updates only the final two decoder blocks of the original checkpoint. Freeze the encoder, all earlier blocks, embeddings, output head and all other parameters. Use no LoRA weights. Add a separate training and loading path under `src/reverse/`. Verify trainable names and counts, unchanged frozen weights and reloadable predictions. Start with a lower learning rate such as 0.00001 and document any differences. If memory is tight, reduce the microbatch and increase accumulation to preserve effective batch size. Record any blocker and deliver the completed comparison independently.
-5. Evaluate both selected models on the same ordered 1,012 FLORES+ devtest IDs as the saved forward Direct baseline. Keep the forced Kazakh token, seed 42, four beams, deterministic decoding, 128 new tokens and scoring signatures fixed. Reuse the verified Direct baseline. Report corpus BLEU and chrF, deltas against baseline, paired intervals, empty outputs and the difference between methods. Compare 5,000 vs 13,485 within Wikimedia LoRA only. The Apertium pilots used different sources. Disclose the earlier devtest comparisons and avoid choosing checkpoints by test scores.
-6. Save separate summaries and reproducible commands in `results/02-reverse/adaptation-comparison.md` and `adaptation-comparison.json`. Test the selector, parameter freezing and checkpoint loading. Keep private inputs, outputs and weights local. Open one new submission PR from the branch above and provide M5 the summary. Keep the original reverse paired outputs and settings ready for authorized M3/M4 access through the team lead, independently of training.
+### Start without waiting for PR #4
 
-## Completed work · original scope
+Follow the [submission workflow](../submission-workflow.md). Fetch origin in the submission clone and check for existing work. Resume the follow-up branch if present. For a new branch, run `git fetch origin` and `git branch -r --contains d1773b6`. Leave the PR #4 branch untouched.
 
-1. Resolve the FLORES+ dataset revision and verify the language configuration names for Northern Uzbek and Kazakh. For `devtest`, verify counts, unique IDs, matching ID sets, and deterministic alignment order. Start with a small offline check if gated dataset access is pending.
-2. Freeze `results/02-data/frozen-devtest.json` using the shared contract before viewing held-out model outputs. Record the selection rule, any excluded IDs and reasons, the resolved revision, and the alignment check. Commit the identifiers and metadata for Task 01. Keep raw benchmark text within authorized storage.
-3. Reverse NLLB uses `kaz_Cyrl` → `uzn_Latn` with `eng_Latn` as pivot and a separate output path. Retain both routes, separate settings and scores, and coordinate with Task 03 for any reverse judging and calibration reported. Reuse M1's M2M100 and OPUS-MT runners for the reverse tracks in the expanded matrix.
-4. Pilot the tagged adapter using the candidate training corpus described in the expanded matrix. Keep its training data separate from the evaluation set. Check for overlap, document training provenance and hyperparameters, and compare with the matching baseline on the same held-out IDs. Keep weights and checkpoints local.
+- If the list includes `origin/main`, run `git switch --no-track -c task/02-bidirectional-lora origin/main`.
+- While #4 is pending, start immediately with `git switch --no-track -c task/02-bidirectional-lora d1773b616c1b503c2da70b75f6a3907917b623ac`.
+
+After #4 merges, fetch again and check `git diff --stat origin/main...HEAD` before opening one follow-up PR. Only the new work should appear.
+
+### Use the same data and settings
+
+- Verify all six split hashes against the [PR #4 report](https://github.com/9yavi/nlp-project4-submission/blob/d1773b616c1b503c2da70b75f6a3907917b623ac/results/02-reverse/adaptation-comparison.md) and its JSON. Reuse the same 13,485 OPUS Wikimedia v20260327 pairs, including the original 5,000. Keep all 250 validation pairs separate **before** creating directions. Exclude FLORES+ and the 121,138-row audit CSV from training.
+- Start each run independently from `facebook/nllb-200-distilled-600M` at `f8d333a098d19b4fd9a8b18f94170487ad3f821d`. Freeze the base. Use seed 42, rank 8, alpha 16, dropout 0.05, `q_proj` and `v_proj`, learning rate 0.0002, BF16, microbatch 4 and effective batch 20. Match #4's optimizer, token weighting and 128-token limits.
+- Set source and target tags for every example. Forward uses `uzn_Latn` → `kaz_Cyrl`. Reverse swaps both the texts and tags. Extend the forward-only assumptions in `src/reverse/adaptation.py` and `src/reverse/run.py` or use a separate runner. Preserve the original modes and provenance checks.
+
+| Run in order | One pass | Updates including final batch | Validation and checkpoint |
+| --- | --- | --- | --- |
+| 1. Reverse only | 13,485 Kazakh → Uzbek examples | 675, last 5 examples | Every 135 steps on 250 reverse examples. Select lowest token-mean loss. |
+| 2. Shared adapter | Interleave both directions evenly, once per pair per direction. 26,970 examples from 13,485 pairs. | 1,349, last 10 examples | Every 270 steps and at step 1,349 on 250 examples per direction. Record both losses and select **one** checkpoint with the lowest equal-weight mean. |
+
+Save the reverse results before starting the shared run. Verify coverage by alignment ID and direction. Record the different update budgets. Select checkpoints using validation only.
+
+### Compare on the frozen test set
+
+Use the ordered 1,012 IDs in `results/02-data/frozen-devtest.json` for each direction. Verify identical sources and references within each direction. Force the correct target token for Direct decoding. Match #4's FP32 CUDA evaluation, batch 8, seed 42, four beams, no sampling, 128 new tokens and SacreBLEU signatures.
+
+| Direction | Original Direct | Separate adapter | Shared adapter |
+| --- | --- | --- | --- |
+| Uzbek → Kazakh | Reuse PR #2 | Reuse PR #4 LoRA | Evaluate run 2 forward |
+| Kazakh → Uzbek | Reuse PR #1 | Evaluate run 1 | Evaluate the same run 2 checkpoint in reverse |
+
+Report BLEU, chrF and empty outputs separately per direction. Compare each adapter to Direct and shared to separate using paired 95% bootstrap intervals (2,000 draws, seed 42). Verify saved prediction hashes before reuse. Document any missing predictions or unmatched IDs. Disclose test-set reuse and the single training seed.
+
+### Optional if time remains
+
+Only after the two runs, try [Hy-MT3-1.8B](https://huggingface.co/tencent/Hy-MT3-1.8B) locally for inference. Check scripts on `dev` first. Use full language names in prompts, including “Kazakh in Cyrillic script” and “Northern Uzbek in Latin script”. Compare Direct and English pivot in both directions on the same 100 IDs in `results/02-data/expanded-devtest.json` as the matched NLLB subset. Pin the revision and record prompts, settings, runtime and script failures. Keep the intermediate English local. Skip this if it would delay the main PR.
 
 ## Acceptance
 
-For the new PR, link both runs or explain a specific blocker. Include split hashes, exact counts, training and evaluation commands, parameter counts, checkpoint selection, test output and the matched comparison. Keep the original frozen set and published results intact.
+- Test both sets of tags, disjoint splits, complete coverage, short final updates, shared checkpoint selection and predictions after a fresh reload. Run the submission test suite.
+- Add `results/02-reverse/bidirectional-comparison.md` and `bidirectional-comparison.json`. Include commands, hashes, actual counts, settings, selected steps, validation losses, trainable parameters, device, runtime, peak memory, scores and tests. Link the report from the results README.
+- Push one focused follow-up under your own account. If a run fails, preserve the completed results and document the blocker. Keep all raw text, predictions, checkpoints and credentials local. No new judging or error-analysis work is required.
 
-### Original acceptance
-
-- First evidence is the frozen manifest and a passing alignment check. If access is pending, provide the runnable offline check and report the blocker without inventing IDs.
-- The manifest includes enough information for Tasks 01 and 03 to join by stable ID. Record use of `dev` versus `devtest` in `results/02-data/README.md`.
-- Any claimed reverse or adapter result has its own provenance and reproducible commands under `results/02-reverse/`.
+[Earlier Task 02 instructions](https://github.com/9yavi/nlp-project4-mt/blob/b4bdcde545fc8a447398b1c763436250dd3941f2/docs/tasks/02-data-and-reverse.md) cover the frozen split, reverse baseline and previous training runs.
