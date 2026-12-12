@@ -6,6 +6,10 @@
 
 **Edit scope** `src/translate.py`, `src/forward/`, `tests/forward/`, `results/01-forward/`. Put task-specific dependencies under `src/forward/`. Coordinate edits to shared files with the maintainer.
 
+## Update · 12 December 2026 · Integration
+
+Forward results are merged in PR #2. Keep the frozen baseline and the [protected handoff](../../handoffs/m1/README.md) intact. Confirm authorized M3/M4 access to both directions. Before submission, check the run records against the instructor’s templates, reconcile actual team contributions and the P4 sheet, then verify the final manifest in a clean submission clone.
+
 ## Work
 
 1. Add a CLI that reads the paired JSONL and computes corpus BLEU and chrF for both routes using the same references. Report item count, score scale, metric signatures and dependency versions. Use the fixture for smoke checks.

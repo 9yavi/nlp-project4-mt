@@ -1,22 +1,23 @@
 # Task 02 · Data and held-out split
 
-**Branch** `task/02-data-and-reverse`
+**Branch** `task/02-adaptation-comparison` from submission `origin/main` including merge `70ae359`.
 
-**Role M2.** Freeze FLORES+ evaluation, run the reverse direction, and train a tagged adapter once data rights and compute are confirmed.
+**Role M2.** Maintain the frozen baselines and compare LoRA with partial fine-tuning on the same Wikimedia pairs.
 
 **Edit scope** `src/dataset/`, `src/reverse/`, `tests/dataset/`, `tests/reverse/`, `results/02-data/`, `results/02-reverse/`. Keep task-specific dependencies under the relevant source directory.
 
-## Update · 11 December 2026 · Expanded adapter run
+## Update · 12 December 2026 · Compare adaptation methods
 
-Start here if you are continuing Task 02. The original reverse results and 112-pair adapter are in [submission PR #1](https://github.com/9yavi/nlp-project4-submission/pull/1). Start the expanded run on `task/02-expanded-training` in the private submission repository, using the reviewed Task 02 code and frozen manifest. Open a separate PR when the new experiment is ready. The task scope above applies.
+[PR #1](https://github.com/9yavi/nlp-project4-submission/pull/1) and [PR #3](https://github.com/9yavi/nlp-project4-submission/pull/3) are merged. Keep the existing metrics and checkpoints intact. Start from the [5,000-pair run instructions](https://github.com/9yavi/nlp-project4-submission/blob/main/results/02-reverse/expanded-training.md) and change the following for the new experiment.
 
-1. Obtain the pinned [Uzbek–Kazakh CSV](https://huggingface.co/datasets/Sanatbek/uzbek-kazakh-parallel-corpora/resolve/d13f750950ca7a5cf0f2931a6e315b0ea3fc30e3/parallel_data/uz_kz_full.csv). Expected SHA-256: `66c7d2ca0071392b1a18d6a4560512f39a204f33da1088dbacc8cce4bde4ccec`. The local audit found 121,138 rows, 120,489 pairs after initial filtering, and no normalized exact matches against either FLORES+ split. Verify source terms for the selected training data, run near-match screening against both FLORES+ splits, and record the final counts. The dataset card does not specify a clear corpus-wide license. Keep the CSV, sentence-level outputs, and weights in authorized storage.
-2. Build a deterministic training subset targeting 5,000 eligible pairs and a disjoint validation split. Start LoRA from the original pinned NLLB checkpoint. Log split hashes, seed, device, throughput, checkpoint selection, and training settings. Consider scaling to 20,000 only after measuring the first run.
-3. Score the adapted forward Direct model on the same frozen 1,012 FLORES+ devtest IDs as the unadapted NLLB Direct model, holding decoding settings constant. Report BLEU, chrF, and the measured deltas. Commit reproducible code and the aggregate report under the existing Task 02 paths. If data eligibility or compute blocks the run, report the exact blocker. The 5,000 and 20,000 counts are targets.
+1. Prepare a new split directory using `python3 -m src.dataset.expanded` with the recorded inputs, seed 42, `--train-count 13485 --validation-count 250`. Use OPUS Wikimedia v20260327. The 121,138-row candidate CSV is an audit input only. Keep both FLORES+ splits outside training. Verify both file hashes for the 250 validation pairs against `expanded-training.json`, that the original 5,000 alignment IDs are included, and that the training count is exactly 13,485 after screening. These 13,485 include the 5,000. Do not append the old sample.
+2. Start **two independent runs** from the same original NLLB checkpoint `f8d333a098d19b4fd9a8b18f94170487ad3f821d`. Train forward Uzbek to Kazakh. Use the same shuffled training pairs, one pass, validation split and checkpoint selection by lowest validation loss. Record actual examples seen, optimizer steps, seed, effective batch, learning rate, precision, GPU, peak memory, time and hashes. With effective batch 20, plan 675 updates including the last short batch and evaluate every 135 updates. Verify actual coverage, including the last five examples. Adjust the training loop if needed.
+3. **LoRA** uses the existing adapter settings (rank 8, alpha 16, dropout 0.05, q_proj/v_proj, learning rate 0.0002). Pass the new count to both preparation and training. Reusing the old 250-step cap would cover only part of the split.
+4. **Partial fine-tuning** updates only the final two decoder blocks of the original checkpoint. Freeze the encoder, all earlier blocks, embeddings, output head and all other parameters. Use no LoRA weights. Add a separate training and loading path under `src/reverse/`. Verify trainable names and counts, unchanged frozen weights and reloadable predictions. Start with a lower learning rate such as 0.00001 and document any differences. If memory is tight, reduce the microbatch and increase accumulation to preserve effective batch size. Record any blocker and deliver the completed comparison independently.
+5. Evaluate both selected models on the same ordered 1,012 FLORES+ devtest IDs as the saved forward Direct baseline. Keep the forced Kazakh token, seed 42, four beams, deterministic decoding, 128 new tokens and scoring signatures fixed. Reuse the verified Direct baseline. Report corpus BLEU and chrF, deltas against baseline, paired intervals, empty outputs and the difference between methods. Compare 5,000 vs 13,485 within Wikimedia LoRA only. The Apertium pilots used different sources. Disclose the earlier devtest comparisons and avoid choosing checkpoints by test scores.
+6. Save separate summaries and reproducible commands in `results/02-reverse/adaptation-comparison.md` and `adaptation-comparison.json`. Test the selector, parameter freezing and checkpoint loading. Keep private inputs, outputs and weights local. Open one new submission PR from the branch above and provide M5 the summary. Keep the original reverse paired outputs and settings ready for authorized M3/M4 access through the team lead, independently of training.
 
-M3 and M4 can continue with the original baseline outputs while this experiment runs.
-
-## Work
+## Completed work · original scope
 
 1. Resolve the FLORES+ dataset revision and verify the language configuration names for Northern Uzbek and Kazakh. For `devtest`, verify counts, unique IDs, matching ID sets, and deterministic alignment order. Start with a small offline check if gated dataset access is pending.
 2. Freeze `results/02-data/frozen-devtest.json` using the shared contract before viewing held-out model outputs. Record the selection rule, any excluded IDs and reasons, the resolved revision, and the alignment check. Commit the identifiers and metadata for Task 01. Keep raw benchmark text within authorized storage.
@@ -24,6 +25,10 @@ M3 and M4 can continue with the original baseline outputs while this experiment 
 4. Pilot the tagged adapter using the candidate training corpus described in the expanded matrix. Keep its training data separate from the evaluation set. Check for overlap, document training provenance and hyperparameters, and compare with the matching baseline on the same held-out IDs. Keep weights and checkpoints local.
 
 ## Acceptance
+
+For the new PR, link both runs or explain a specific blocker. Include split hashes, exact counts, training and evaluation commands, parameter counts, checkpoint selection, test output and the matched comparison. Keep the original frozen set and published results intact.
+
+### Original acceptance
 
 - First evidence is the frozen manifest and a passing alignment check. If access is pending, provide the runnable offline check and report the blocker without inventing IDs.
 - The manifest includes enough information for Tasks 01 and 03 to join by stable ID. Record use of `dev` versus `devtest` in `results/02-data/README.md`.

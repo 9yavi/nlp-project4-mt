@@ -27,5 +27,5 @@ The two repositories have independent Git histories. The maintainer grants team 
 ## Review and merge
 
 - Maintainer checks the changed paths, commit attribution, run provenance, and task acceptance evidence. Include local check output if GitHub-hosted checks cannot run.
-- In the submission repo, use **Create a merge commit** to keep the original commits intact. Keep tasks small and submit one PR per assigned task. If the merge-commit option is unavailable, resolve repository settings before merging.
+- In the submission repo, use **Create a merge commit** to keep the original commits intact. Keep each follow-up experiment separate from merged work. Use one focused PR per task or follow-up. If the merge-commit option is unavailable, resolve repository settings before merging.
 - Before handing the repository to the instructor, inspect the commit list on submission `main` and verify each contributor's authored commits. Update the submission repository's `CONTRIBUTIONS.md` with the verified PR links and include the final run summaries, presentation material, and reproduction instructions. Use `SUBMISSION.md` to verify the package from a clean clone.

@@ -6,6 +6,12 @@
 
 **Edit scope** `presentation/`, `results/final/`, `results/05-subtitles/`, `src/subtitles/`, `tests/subtitles/`. The maintainer owns `SUBMISSION.md` and `CONTRIBUTIONS.md`; send evidence links for those files.
 
+## Update · 12 December 2026 · Report the evidence already available
+
+Start with the merged results under `results/01-forward/` and `results/02-reverse/`, including `expanded-training.md`. Keep full 1,012-pair results separate from matched 100-item model comparisons. Explain the travel or transit user need, the scripts and evidence of limited usable parallel data. FLORES+ is a general benchmark. Explain why the 121,138-row CSV was audited, why the training source changed to OPUS Wikimedia, and how 18,537 aligned rows yielded 13,485 eligible training pairs plus 250 held out for validation. Only 5,000 were used in PR #3. Keep the 39/112 Apertium pilots separate. Include the two 13,485-pair runs only when measured.
+
+Use M3’s coverage, kappa and disagreement evidence per direction and M4’s success and failure with glosses and highlighted error spans. Explain where the English step helped or lost meaning, uncertainty and the effect on the recommendation. Include the run and judgment records from the project brief when available, using Week 12 study slides 41, 43 and 44 as checks. Deliver the core report and slides before optional subtitles. Hand the maintainer the final paths for the manifest.
+
 ## Work
 
 1. Outline the use case, the two routes, the held-out test and why the English intermediate matters. Link each planned claim to a deliverable from Tasks 01–04. Label pending evidence and start with the verified development run.

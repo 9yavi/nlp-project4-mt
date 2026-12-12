@@ -6,6 +6,12 @@
 
 **Edit scope** `src/facts/`, `tests/facts/`, `results/04-errors/`. Keep any exchange template in the results directory.
 
+## Update · 12 December 2026 · Trace one success and one failure
+
+Start with the [protected M1 forward handoff](../../handoffs/m1/README.md) and request M2’s reverse records privately. Use the existing Direct and English-pivot baseline. Select at least one success and one failure with IDs, direction, a short English gloss, the critical words and the fact preserved or changed. Trace where the change first appears in the source → English → target route. Check names, quantities, negation, script and roles. Ask the bilingual reviewer about ambiguous examples and reconcile with M3’s flags. Avoid frequency claims from selected examples.
+
+Send M5 a shareable case table with evidence locations, error spans where permitted and limitations. Keep restricted sentences private. For the graph bonus, record source facts before translating fresh cases and retain the timing evidence. Label analysis of existing translations as retrospective. Record an exchange only after a partner returns results.
+
 ## Work
 
 1. Choose a development example and mark facts such as participants, dates, numbers and relationships from the source evidence. Compare the reference, direct candidate, English intermediate and pivot candidate. If the pivot loses a fact, distinguish a loss in the English hop from a loss when producing Kazakh. Mark uncertain cases for bilingual review.

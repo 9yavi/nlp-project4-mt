@@ -6,6 +6,12 @@
 
 **Edit scope** `src/judging/`, `src/council/`, `tests/judging/`, `tests/council/`, `results/03-judging/`. Keep provider-specific dependencies under the relevant source directory.
 
+## Update · 12 December 2026 · Baseline judgments first
+
+Use the [protected M1 forward handoff](../../handoffs/m1/README.md) and M2’s original reverse `nllb-devtest-1012.jsonl` with its settings through authorized access. Check ID order against the frozen manifest for each direction. Work on the available direction while obtaining the other. The new training runs are independent. Keep the system key and judge votes out of the human packet. The lead has identified a bilingual reviewer. Collect independent labels before sharing any model decision.
+
+For each direction, report sample size, decided count, coverage (decided / all), review rate, A/B swap conflicts after decoding, reference-round changes and human disagreements. A tie is a decision. A review is an abstention. Give the matched denominator for Cohen’s kappa on paired decisions, report exclusions and preserve unresolved cases. Never pool directions. Record prompt version, short source-based reasons and the outcome of each flagged case. Share traceable cases with M4 and counts with M5. If council or Jev access is unavailable, deliver the baseline first.
+
 ## Work
 
 1. Use the offline fixture to build or verify anonymized prompts, per-item mappings and vote parsing. Declare the sampling and final-label rules before judging. Later use Task 01's paired outputs with traceable IDs from the frozen split.
